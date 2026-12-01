@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English A1 Lesson 4: Can, Want to & Speaking Wheel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js для легких звукових ефектів -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.12), transparent 40%),
+                              radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.1), transparent 40%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .btn-active:active {
+            transform: scale(0.97);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        /* Стилі для інтерактивного колеса */
+        #wheel-box {
+            position: relative;
+            width: 290px;
+            height: 290px;
+        }
+        @media (min-width: 640px) {
+            #wheel-box {
+                width: 340px;
+                height: 340px;
+            }
+        }
+        #wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+            transition: transform 3.8s cubic-bezier(0.15, 0.65, 0.12, 0.99);
+        }
+        .wheel-arrow {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 28px solid #f59e0b;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col items-center justify-between">
+
+    <!-- ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+    <header class="w-full max-w-5xl bg-slate-800/90 backdrop-blur-md border border-slate-700 rounded-2xl p-4 shadow-xl mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-amber-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow">
+                A1
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Lesson 4: Can, Want to & Real Speaking</h1>
+                <p class="text-xs text-slate-400">Інтерактивний урок • 50 хв • Фокус на розмовну практику</p>
+            </div>
+        </div>
+
+        <!-- Вкладки 4 етапів уроку -->
+        <nav class="flex flex-wrap gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-700">
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition bg-sky-600 text-white shadow">
+                1. Can & Want to (10 хв)
+            </button>
+            <button onclick="switchTab('wheel')" id="tab-wheel" class="px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800">
+                2. Колесо речень 🎡 (15 хв)
+            </button>
+            <button onclick="switchTab('reading')" id="tab-reading" class="px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800">
+                3. Читання & Діалог (12 хв)
+            </button>
+            <button onclick="switchTab('sentences')" id="tab-sentences" class="px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800">
+                4. Складання речень 🧩 (13 хв)
+            </button>
+        </nav>
+
+        <!-- Лічильник балів -->
+        <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700">
+            <span class="text-xs text-slate-400 font-medium">Speaking XP:</span>
+            <span id="score-display" class="text-sm sm:text-base font-extrabold text-amber-400">0</span>
+        </div>
+    </header>
+
+    <!-- ОСНОВНА РОБОЧА ОБЛАСТЬ -->
+    <main class="w-full max-w-5xl flex-grow flex flex-col items-center">
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 1: НОВА ГРАМАТИКА ДЛЯ СПІЛКУВАННЯ (CAN & WANT TO) -->
+        <!-- ========================================================= -->
+        <section id="sec-grammar" class="w-full space-y-6 animate-fade">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Картка 1: CAN / CAN'T -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold">1. Вміння та можливості</span>
+                            <button onclick="speak('I can cook well. He can drive a car. Can you help me?')" class="text-xs bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg text-white">🔊 Приклади</button>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-white mb-2">CAN / CAN'T <span class="text-sm font-normal text-slate-400">(можу / вмію)</span></h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                            Дуже просте слово: <strong class="text-sky-400">не змінюється</strong> для He/She (без закінчення <em>-s</em>!) і після нього йде звичайне дієслово без <em>to</em>.
+                        </p>
+
+                        <div class="space-y-2 text-xs sm:text-sm bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <div onclick="speak('I can cook dinner very well.')" class="cursor-pointer hover:text-sky-300">
+                                ➕ <strong>I / He / We <span class="text-emerald-400">can</span></strong> cook dinner. <span class="text-slate-500">🔊</span>
+                            </div>
+                            <div onclick="speak('I cannot work on Sunday. I can’t wake up early.')" class="cursor-pointer hover:text-sky-300">
+                                ➖ <strong>I / She <span class="text-rose-400">can't</span></strong> wake up early. <span class="text-slate-500">🔊</span>
+                            </div>
+                            <div onclick="speak('Can you meet me at the coffee shop at six?')" class="cursor-pointer hover:text-sky-300">
+                                ❓ <strong><span class="text-amber-400">Can</span> you</strong> meet me at 6:00? <span class="text-slate-500">🔊</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+                        💬 <strong>Скажи вголос 2 речення:</strong> що ти вмієш робити добре (<em>I can...</em>) і чого не можеш робити в понеділок (<em>On Monday, I can't...</em>).
+                    </div>
+                </div>
+
+                <!-- Картка 2: WANT TO / NEED TO -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">2. Бажання та плани</span>
+                            <button onclick="speak('I want to go to the gym. He wants to order pizza. I need to go to the supermarket.')" class="text-xs bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg text-white">🔊 Приклади</button>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-white mb-2">WANT TO / NEED TO <span class="text-sm font-normal text-slate-400">(хочу / треба)</span></h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                            Зв'язка <strong class="text-amber-400">want to + дія</strong> та <strong class="text-amber-400">need to + дія</strong> дозволяє вільно говорити про плани та потреби у місті!
+                        </p>
+
+                        <div class="space-y-2 text-xs sm:text-sm bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <div onclick="speak('I want to go to the cinema on Friday.')" class="cursor-pointer hover:text-amber-300">
+                                ➕ <strong>I <span class="text-amber-400">want to</span></strong> go to the cinema on Friday. <span class="text-slate-500">🔊</span>
+                            </div>
+                            <div onclick="speak('He wants to buy coffee in a coffee shop.')" class="cursor-pointer hover:text-amber-300">
+                                ➕ <strong>He <span class="text-amber-400">wants to</span></strong> buy coffee. <span class="text-slate-500">🔊</span>
+                            </div>
+                            <div onclick="speak('I need to go to the supermarket today.')" class="cursor-pointer hover:text-amber-300">
+                                📌 <strong>I <span class="text-cyan-400">need to</span></strong> go to the supermarket. <span class="text-slate-500">🔊</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+                        💬 <strong>Скажи вголос:</strong> куди ти хочеш піти на вихідних (<em>On weekends, I want to...</em>) і що тобі треба зробити завтра (<em>Tomorrow, I need to...</em>).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Живий тренажер-перемикач речень зі знайомими словами -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">🎛️ Живий конструктор розмовних фраз (клікай та повторюй)</h3>
+                    <button onclick="speakLiveCombo()" class="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-xs btn-active">🔊 Озвучити речення</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <select id="live-subj" onchange="updateLiveCombo()" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-sky-300">
+                        <option value="I can">I can (Я можу / вмію)</option>
+                        <option value="I can't">I can't (Я не можу)</option>
+                        <option value="I want to">I want to (Я хочу)</option>
+                        <option value="I don't want to">I don't want to (Я не хочу)</option>
+                        <option value="I need to">I need to (Мені треба)</option>
+                        <option value="My friend wants to">My friend wants to (Мій друг хоче)</option>
+                    </select>
+
+                    <select id="live-act" onchange="updateLiveCombo()" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-emerald-300">
+                        <option value="go to the gym">go to the gym</option>
+                        <option value="meet friends in a coffee shop">meet friends in a coffee shop</option>
+                        <option value="buy fruit in the supermarket">buy fruit in the supermarket</option>
+                        <option value="watch a movie at the cinema">watch a movie at the cinema</option>
+                        <option value="cook dinner at home">cook dinner at home</option>
+                        <option value="work in the office">work in the office</option>
+                        <option value="walk in the park">walk in the park</option>
+                    </select>
+
+                    <select id="live-time" onchange="updateLiveCombo()" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-amber-300">
+                        <option value="on Friday evening.">on Friday evening.</option>
+                        <option value="on Saturday at 6:00 PM.">on Saturday at 6:00 PM.</option>
+                        <option value="on Monday morning.">on Monday morning.</option>
+                        <option value="on weekends.">on weekends.</option>
+                        <option value="in the city centre today.">in the city centre today.</option>
+                    </select>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-700 rounded-xl p-4 text-center">
+                    <p id="live-combo-result" class="text-lg sm:text-2xl font-extrabold text-white">I can go to the gym on Friday evening.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 2: ІНТЕРАКТИВНЕ КОЛЕСО ДЛЯ СКЛАДАННЯ РЕЧЕНЬ (SPEAKING) -->
+        <!-- ========================================================= -->
+        <section id="sec-wheel" class="w-full hidden animate-fade">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row items-center justify-around gap-8">
+                    
+                    <!-- Ліва частина: Колесо фортуни -->
+                    <div class="flex flex-col items-center">
+                        <div id="wheel-box">
+                            <div class="wheel-arrow"></div>
+                            <canvas id="wheel-canvas" width="400" height="400"></canvas>
+                        </div>
+                        <button id="spin-btn" onclick="spinSpeakingWheel()" class="mt-6 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold rounded-2xl text-base sm:text-lg shadow-lg btn-active flex items-center gap-2">
+                            <span>🎡</span> КРУТИТИ КОЛЕСО СЛІВ
+                        </button>
+                    </div>
+
+                    <!-- Права частина: Картка завдання зі знайомими словами -->
+                    <div class="w-full lg:w-1/2 bg-slate-900 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between min-h-[340px]">
+                        <div id="wheel-placeholder" class="my-auto text-center space-y-3">
+                            <div class="text-5xl">🎙️</div>
+                            <h3 class="text-xl font-extrabold text-white">Speaking Challenge: Склади речення</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">
+                                На колесі зібрані слова, які ти вже знаєш (місця, дні тижня, частотність, рутина). Крути колесо та склади <strong class="text-amber-400">1–2 живих речення вголос</strong>!
+                            </p>
+                        </div>
+
+                        <div id="wheel-active-card" class="hidden space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Випав сектор:</span>
+                                <button onclick="speakWheelPrompt()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-white">🔊 Послухати підказку</button>
+                            </div>
+
+                            <div class="bg-slate-950 border border-slate-700 rounded-xl p-4 text-center">
+                                <div id="w-emoji" class="text-4xl mb-1">☕</div>
+                                <div id="w-keywords" class="text-xl sm:text-2xl font-extrabold text-sky-400 mono-font">coffee shop + always</div>
+                                <div id="w-ua-hint" class="text-xs text-slate-400 mt-1">кав'ярня + завжди</div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-bold uppercase text-emerald-400">🗣️ Завдання для спілкування:</p>
+                                <p id="w-speaking-task" class="text-sm sm:text-base font-bold text-white leading-snug">
+                                    Склади речення про те, як часто ти ходиш у кав'ярню, або запитай про це викладача!
+                                </p>
+                                <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-xs text-slate-300">
+                                    <strong>Приклад схеми:</strong> <span id="w-example-schema" class="italic text-amber-200">"I always buy coffee in a coffee shop at 9:00."</span>
+                                </div>
+                            </div>
+
+                            <!-- Поле для запису або фіксації речення -->
+                            <div class="pt-2 flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="wheel-sentence-input" placeholder="Запиши своє речення (необов'язково)..." class="flex-grow bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+                                <button onclick="claimWheelPoints()" id="w-claim-btn" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shrink-0 btn-active">
+                                    ✅ Сказав вголос! (+15 XP)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 3: ЧИТАННЯ & ЖИВИЙ ДІАЛОГ (REAL COMMUNICATION) -->
+        <!-- ========================================================= -->
+        <section id="sec-reading" class="w-full hidden space-y-6 animate-fade">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Текст-діалог (7 колонок) -->
+                <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">Real Dialogue • Plans for Friday</span>
+                            <button onclick="speakDialogue()" class="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 btn-active">
+                                🔊 Прослухати діалог
+                            </button>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">Let's Meet on Friday!</h2>
+                        
+                        <div id="dialogue-text" class="space-y-3 text-sm sm:text-base leading-relaxed">
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border-l-4 border-sky-500">
+                                <span class="text-xs font-extrabold text-sky-400 uppercase">Alex:</span>
+                                <p class="text-slate-200 mt-0.5">Hey Max! <span class="text-amber-300 font-semibold">Can you</span> meet me in the city centre on Friday evening?</p>
+                            </div>
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border-l-4 border-emerald-500">
+                                <span class="text-xs font-extrabold text-emerald-400 uppercase">Max (24):</span>
+                                <p class="text-slate-200 mt-0.5">Hi Alex! Let me check. On Friday, I usually finish work at 6:00 PM. After work, I <span class="text-amber-300 font-semibold">need to</span> go to the supermarket to buy some food, because my fridge is empty!</p>
+                            </div>
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border-l-4 border-sky-500">
+                                <span class="text-xs font-extrabold text-sky-400 uppercase">Alex:</span>
+                                <p class="text-slate-200 mt-0.5">No problem! <span class="text-amber-300 font-semibold">Can we</span> meet at 7:30? I <span class="text-amber-300 font-semibold">want to</span> go to that new burger restaurant near the park, or we <span class="text-amber-300 font-semibold">can</span> go to the cinema.</p>
+                            </div>
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border-l-4 border-emerald-500">
+                                <span class="text-xs font-extrabold text-emerald-400 uppercase">Max (24):</span>
+                                <p class="text-slate-200 mt-0.5">I <span class="text-amber-300 font-semibold">want to</span> eat a big burger! I <span class="text-amber-300 font-semibold">can't</span> cook on Friday evening — I am always tired after work. See you at 7:30!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-700 text-xs text-slate-400">
+                        🎭 <strong>Рольова гра:</strong> Прочитайте діалог за ролями (учень — Max, викладач — Alex), а потім змініть час, місце та день тижня на свої!
+                    </div>
+                </div>
+
+                <!-- Запитання для розмови + Ситуації (5 колонок) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-lg">
+                        <h3 class="text-lg font-extrabold text-white mb-1">💬 Обговорення та Speaking</h3>
+                        <p class="text-xs text-slate-400 mb-3">Відповідай повними реченнями:</p>
+                        <div id="dialogue-qs" class="space-y-2.5">
+                            <!-- Генерується JS -->
+                        </div>
+                    </div>
+
+                    <!-- Симулятор відповіді другу -->
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-lg">
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">Mini Role-Play</span>
+                        <h3 class="text-base font-extrabold text-white mt-2 mb-1">📲 Друг пише тобі в месенджер:</h3>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-sm text-sky-300 italic my-2">
+                            "Hey! Can we go to the gym or a coffee shop on Saturday at 11:00 AM?"
+                        </div>
+                        <p class="text-xs text-slate-300">Дай голосову відповідь (2–3 речення): чи ти можеш (<em>Yes, I can / Sorry, I can't because I need to...</em>) і що ти хочеш зробити.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 4: СКЛАДАННЯ РЕЧЕНЬ ЗІ ЗНАЙОМИХ СЛІВ -->
+        <!-- ========================================================= -->
+        <section id="sec-sentences" class="w-full hidden animate-fade">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-8 shadow-xl max-w-4xl mx-auto">
+                
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-700">
+                    <div class="flex gap-2">
+                        <button onclick="switchBuildMode('blocks')" id="bmode-blocks" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white">
+                            🧩 1. Склади речення з блоків
+                        </button>
+                        <button onclick="switchBuildMode('finish')" id="bmode-finish" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 hover:bg-slate-700">
+                            🗣️ 2. Закінчи думку про себе
+                        </button>
+                    </div>
+                    <span id="build-counter" class="text-xs font-bold text-slate-400">1 / 8</span>
+                </div>
+
+                <!-- РЕЖИМ 1: КОНСТРУКТОР ЗІ ЗНАЙОМИХ СЛІВ + CAN / WANT TO -->
+                <div id="bview-blocks" class="space-y-5">
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-700 text-center">
+                        <span class="text-xs text-slate-400 uppercase font-bold">Збери правильне речення та прочитай його вголос:</span>
+                        <h3 id="b-ua" class="text-lg sm:text-xl font-bold text-white mt-1">
+                            Я хочу піти в спортзал у суботу вранці.
+                        </h3>
+                    </div>
+
+                    <div id="b-drop" class="min-h-[64px] bg-slate-950 rounded-xl p-3 border-2 border-dashed border-slate-600 flex flex-wrap items-center gap-2">
+                        <span class="text-slate-500 text-sm">Клікай на блоки знизу у правильному порядку...</span>
+                    </div>
+
+                    <div id="b-bank" class="flex flex-wrap justify-center gap-2"></div>
+
+                    <div class="flex justify-center gap-3 pt-2">
+                        <button onclick="resetB()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold rounded-xl text-xs sm:text-sm">🔄 Скинути</button>
+                        <button onclick="checkB()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm shadow btn-active">✅ Перевірити</button>
+                    </div>
+
+                    <div id="b-feedback" class="hidden p-3.5 rounded-xl text-center text-sm font-bold"></div>
+                </div>
+
+                <!-- РЕЖИМ 2: ЗАКІНЧИ РЕЧЕННЯ ПРО СЕБЕ (SPEAKING STARTERS) -->
+                <div id="bview-finish" class="hidden space-y-5">
+                    <div class="bg-slate-900 rounded-xl p-5 border border-slate-700 text-center">
+                        <span class="text-xs text-amber-400 uppercase font-bold">Початок речення вже є — закінчи його своїми словами вголос!</span>
+                        <h3 id="starter-en" class="text-xl sm:text-2xl font-extrabold text-white my-3">
+                            On Friday evening, I want to ...
+                        </h3>
+                        <p id="starter-ua" class="text-xs text-slate-400">У п'ятницю ввечері я хочу...</p>
+                        <div class="mt-3 flex flex-wrap justify-center gap-2" id="starter-ideas">
+                            <!-- Ідеї знайомих слів -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <button onclick="speakStarter()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl text-xs">
+                            🔊 Послухати початок
+                        </button>
+                        <button onclick="nextStarter()" class="px-6 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm btn-active">
+                            ✅ Я склав речення! Наступне → (+10 XP)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-5xl text-center mt-8 text-slate-500 text-xs">
+        <p>💡 Домашнє завдання (Speaking + Writing): обери 4 слова з колеса (<em>coffee shop, supermarket, Friday, always, can, want to</em>) та запиши голосове повідомлення на 40 секунд про свої плани на цей тиждень.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. ДАНІ УРОКУ №4 (ФОКУС НА SPEAKING ТА ЗНАЙОМІ СЛОВА)
+        // ==========================================
+        const wheelSegments = [
+            {
+                label: 'coffee shop',
+                emoji: '☕',
+                color: '#0284c7',
+                keywords: 'coffee shop + always / often',
+                ua: 'кав’ярня + завжди / часто',
+                task: 'Розкажи, як часто ти ходиш у кав’ярню і що ти там зазвичай купуєш.',
+                schema: 'I often go to a coffee shop in the morning. I usually buy a big coffee.'
+            },
+            {
+                label: 'can / can’t',
+                emoji: '⚡',
+                color: '#d97706',
+                keywords: 'can / can’t + cook / wake up',
+                ua: 'можу / не можу + готувати / прокидатися',
+                task: 'Скажи 1 речення про те, що ти вмієш робити добре, і 1 — чого не можеш робити вранці.',
+                schema: 'I can cook meat and pasta, but I can’t wake up at 6:00 AM!'
+            },
+            {
+                label: 'supermarket',
+                emoji: '🛒',
+                color: '#059669',
+                keywords: 'supermarket + need to / Saturday',
+                ua: 'супермаркет + треба + субота',
+                task: 'Склади речення про те, коли ти ходиш у супермаркет і які продукти (фрукти/овочі) там купуєш.',
+                schema: 'On Saturday, I need to go to the supermarket. I usually buy apples, tomatoes, and meat.'
+            },
+            {
+                label: 'want to',
+                emoji: '🎯',
+                color: '#7c3aed',
+                keywords: 'want to + Friday / cinema',
+                ua: 'хочу + п’ятниця / кінотеатр',
+                task: 'Розкажи, що ти хочеш зробити в цю п’ятницю ввечері після роботи.',
+                schema: 'On Friday evening, I want to go to the cinema with my friends.'
+            },
+            {
+                label: 'gym / sport',
+                emoji: '🏋️',
+                color: '#e11d48',
+                keywords: 'gym + Monday / Wednesday',
+                ua: 'спортзал + понеділок / середа',
+                task: 'Склади речення про спорт або прогулянки в парку (використай on + день тижня).',
+                schema: 'I sometimes go to the gym on Monday, or I walk in the park.'
+            },
+            {
+                label: 'at 8:30 / time',
+                emoji: '⏰',
+                color: '#0d9488',
+                keywords: 'wake up / start work + at [time]',
+                ua: 'прокидатися / починати роботу + о [час]',
+                task: 'Назви точний час (at ...), о котрій ти прокидаєшся і починаєш роботу в будні.',
+                schema: 'On weekdays, I wake up at 8:00 and start work at 9:30.'
+            },
+            {
+                label: 'never / Sunday',
+                emoji: '😴',
+                color: '#4f46e5',
+                keywords: 'never + Sunday / work',
+                ua: 'ніколи + неділя / працювати',
+                task: 'Скажи, чого ти НІКОЛИ не робиш у неділю.',
+                schema: 'I never work on Sunday. On Sunday, I always relax at home.'
+            },
+            {
+                label: 'restaurant',
+                emoji: '🍽️',
+                color: '#db2777',
+                keywords: 'restaurant / order pizza + weekends',
+                ua: 'ресторан / замовити піцу + вихідні',
+                task: 'Запитай викладача або розкажи сам: ти любиш готувати вдома чи ходити в ресторан / замовляти їжу?',
+                schema: 'I don’t like cooking on weekends. I sometimes go to a restaurant or order pizza.'
+            }
+        ];
+
+        const dialogueQuestions = [
+            { q: '1. Can Max meet Alex at 6:00 PM? Why or why not?', hint: 'No, he can’t because he needs to go to the ...' },
+            { q: '2. What time do Alex and Max want to meet?', hint: 'They want to meet at ...' },
+            { q: '3. Why doesn’t Max want to cook on Friday evening?', hint: 'He can’t cook because he is always ... after work.' },
+            { q: '4. And you? What do you want to do this Friday evening?', hint: 'On Friday evening, I want to ...' }
+        ];
+
+        const buildSentencesData = [
+            {
+                ua: 'Я хочу піти в спортзал у суботу вранці.',
+                words: ['I', 'want to', 'go to the gym', 'on Saturday morning.'],
+                extra: ['wants to']
+            },
+            {
+                ua: 'Ти можеш зустрітися зі мною в кав’ярні о 6:00?',
+                words: ['Can you', 'meet me', 'in a coffee shop', 'at 6:00?'],
+                extra: ['Do you can']
+            },
+            {
+                ua: 'Мені треба купити фрукти та овочі в супермаркеті.',
+                words: ['I', 'need to', 'buy fruit and vegetables', 'in the supermarket.'],
+                extra: ['needs to']
+            },
+            {
+                ua: 'Він не може працювати в неділю, тому що він завжди вільний.',
+                words: ['He', "can't work", 'on Sunday', 'because he is always free.'],
+                extra: ["doesn't can"]
+            },
+            {
+                ua: 'Ми часто хочемо замовити піцу у п’ятницю ввечері.',
+                words: ['We', 'often', 'want to order pizza', 'on Friday evening.'],
+                extra: ['always']
+            },
+            {
+                ua: 'Вона вміє дуже добре готувати вечерю.',
+                words: ['She', 'can', 'cook dinner', 'very well.'],
+                extra: ['cans']
+            },
+            {
+                ua: 'Вони не хочуть йти в кінотеатр у понеділок.',
+                words: ['They', "don't want to", 'go to the cinema', 'on Monday.'],
+                extra: ["doesn't want to"]
+            },
+            {
+                ua: 'Я зазвичай прокидаюся о 8:15, але завтра мені треба прокинутися о 7:00.',
+                words: ['I usually wake up at 8:15,', 'but tomorrow', 'I need to wake up', 'at 7:00.'],
+                extra: ['need wake up']
+            }
+        ];
+
+        const speakingStarters = [
+            { en: 'On Friday evening, I want to ...', ua: 'У п’ятницю ввечері я хочу...', ideas: ['go to the cinema', 'order pizza', 'meet my friends', 'play video games'] },
+            { en: 'In the morning, I can’t ...', ua: 'Вранці я не можу...', ideas: ['wake up at 6:00', 'drink cold coffee', 'cook a big breakfast'] },
+            { en: 'On Saturday, I usually need to ...', ua: 'У суботу мені зазвичай треба...', ideas: ['go to the supermarket', 'clean my room', 'buy food'] },
+            { en: 'I can ... very well, but I can’t ...', ua: 'Я вмію ... дуже добре, але не вмію...', ideas: ['drive a car', 'cook meat', 'speak English', 'swim'] },
+            { en: 'My friend always wants to ... on weekends.', ua: 'Мій друг завжди хоче ... на вихідних.', ideas: ['go to a restaurant', 'walk in the park', 'go to the gym'] }
+        ];
+
+        // ==========================================
+        // 2. СТАН ДОДАТКУ
+        // ==========================================
+        let score = 0;
+        let wheelRotation = 0;
+        let isWheelSpinning = false;
+        let currentWheelSeg = null;
+        let wheelClaimed = false;
+
+        let bIdx = 0;
+        let selectedB = [];
+        let bankB = [];
+        let starterIdx = 0;
+
+        // ==========================================
+        // 3. ЗВУК ТА ОЗВУЧКА
+        // ==========================================
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function playTone(type) {
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'ok') synth.triggerAttackRelease("E5", "16n");
+                else if (type === 'err') synth.triggerAttackRelease("F3", "8n");
+                else synth.triggerAttackRelease("C5", "32n");
+            } catch (e) {}
+        }
+
+        function addScore(pts) {
+            score += pts;
+            document.getElementById('score-display').textContent = score;
+        }
+
+        // ==========================================
+        // 4. НАВІГАЦІЯ ВКЛАДОК
+        // ==========================================
+        function switchTab(tab) {
+            playTone('click');
+            ['grammar', 'wheel', 'reading', 'sentences'].forEach(t => {
+                document.getElementById(`sec-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).className = 'px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800';
+            });
+            document.getElementById(`sec-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).className = 'px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition bg-sky-600 text-white shadow';
+
+            if (tab === 'wheel') drawSpeakingWheel();
+        }
+
+        // ==========================================
+        // 5. ВКЛАДКА 1: ЖИВИЙ КОНСТРУКТОР
+        // ==========================================
+        function updateLiveCombo() {
+            const s = document.getElementById('live-subj').value;
+            const a = document.getElementById('live-act').value;
+            const t = document.getElementById('live-time').value;
+            document.getElementById('live-combo-result').textContent = `${s} ${a} ${t}`;
+        }
+
+        function speakLiveCombo() {
+            speak(document.getElementById('live-combo-result').textContent);
+        }
+
+        // ==========================================
+        // 6. ВКЛАДКА 2: ІНТЕРАКТИВНЕ КОЛЕСО СПІЛКУВАННЯ
+        // ==========================================
+        function drawSpeakingWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const total = wheelSegments.length;
+            const arc = (2 * Math.PI) / total;
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = cx - 8;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            wheelSegments.forEach((seg, i) => {
+                const angle = i * arc;
+                ctx.beginPath();
+                ctx.fillStyle = seg.color;
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, angle, angle + arc);
+                ctx.lineTo(cx, cy);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#0f172a';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 17px Inter, sans-serif';
+                ctx.fillText(seg.label, radius - 42, 6);
+                ctx.font = '20px sans-serif';
+                ctx.fillText(seg.emoji, radius - 14, 7);
+                ctx.restore();
+            });
+
+            // Центральний диск
+            ctx.beginPath();
+            ctx.arc(cx, cy, 26, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.stroke();
+        }
+
+        function spinSpeakingWheel() {
+            if (isWheelSpinning) return;
+            isWheelSpinning = true;
+            wheelClaimed = false;
+            playTone('click');
+
+            const btn = document.getElementById('spin-btn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const extra = Math.floor(Math.random() * 360) + 1440;
+            wheelRotation += extra;
+
+            const canvas = document.getElementById('wheel-canvas');
+            canvas.style.transform = `rotate(${wheelRotation}deg)`;
+
+            setTimeout(() => {
+                isWheelSpinning = false;
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+
+                const norm = wheelRotation % 360;
+                const pointerAngle = (270 - norm + 360) % 360;
+                const segAngle = 360 / wheelSegments.length;
+                const idx = Math.floor(pointerAngle / segAngle);
+
+                currentWheelSeg = wheelSegments[idx];
+                showWheelCard(currentWheelSeg);
+            }, 3850);
+        }
+
+        function showWheelCard(seg) {
+            playTone('ok');
+            speak(seg.schema);
+
+            document.getElementById('wheel-placeholder').classList.add('hidden');
+            document.getElementById('wheel-active-card').classList.remove('hidden');
+
+            document.getElementById('w-emoji').textContent = seg.emoji;
+            document.getElementById('w-keywords').textContent = seg.keywords;
+            document.getElementById('w-ua-hint').textContent = seg.ua;
+            document.getElementById('w-speaking-task').textContent = seg.task;
+            document.getElementById('w-example-schema').textContent = `"${seg.schema}"`;
+            document.getElementById('wheel-sentence-input').value = '';
+
+            const claimBtn = document.getElementById('w-claim-btn');
+            claimBtn.textContent = '✅ Сказав вголос! (+15 XP)';
+            claimBtn.className = 'px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shrink-0 btn-active';
+        }
+
+        function speakWheelPrompt() {
+            if (currentWheelSeg) speak(currentWheelSeg.schema);
+        }
+
+        function claimWheelPoints() {
+            if (wheelClaimed) return;
+            wheelClaimed = true;
+            playTone('ok');
+            addScore(15);
+            const btn = document.getElementById('w-claim-btn');
+            btn.textContent = '🏆 Зараховано!';
+            btn.className = 'px-4 py-2.5 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs shrink-0';
+        }
+
+        // ==========================================
+        // 7. ВКЛАДКА 3: ЧИТАННЯ & ДІАЛОГ
+        // ==========================================
+        function speakDialogue() {
+            speak(document.getElementById('dialogue-text').innerText);
+        }
+
+        function renderDialogueQs() {
+            document.getElementById('dialogue-qs').innerHTML = dialogueQuestions.map((item, idx) => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${item.q}</p>
+                        <button onclick="speak('${item.q.replace(/^\d+\.\s*/, '')}')" class="text-xs text-sky-400 shrink-0">🔊</button>
+                    </div>
+                    <button onclick="document.getElementById('dq4-hint-${idx}').classList.toggle('hidden')" class="mt-1.5 text-xs text-amber-400 hover:underline font-medium">
+                        💡 Схема відповіді
+                    </button>
+                    <p id="dq4-hint-${idx}" class="hidden mt-1 text-xs text-slate-300 bg-slate-800 p-2 rounded-lg border border-slate-700">
+                        ${item.hint}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 8. ВКЛАДКА 4: СКЛАДАННЯ РЕЧЕНЬ
+        // ==========================================
+        function switchBuildMode(mode) {
+            playTone('click');
+            ['blocks', 'finish'].forEach(m => {
+                document.getElementById(`bview-${m}`).classList.add('hidden');
+                document.getElementById(`bmode-${m}`).className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 hover:bg-slate-700';
+            });
+            document.getElementById(`bview-${mode}`).classList.remove('hidden');
+            document.getElementById(`bmode-${mode}`).className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white';
+
+            if (mode === 'blocks') loadB();
+            else loadStarter();
+        }
+
+        function loadB() {
+            const task = buildSentencesData[bIdx % buildSentencesData.length];
+            document.getElementById('build-counter').textContent = `${(bIdx % buildSentencesData.length) + 1} / ${buildSentencesData.length}`;
+            document.getElementById('b-ua').textContent = task.ua;
+            selectedB = [];
+            bankB = [...task.words, ...(task.extra || [])].sort(() => Math.random() - 0.5);
+            document.getElementById('b-feedback').classList.add('hidden');
+            renderB();
+        }
+
+        function renderB() {
+            const drop = document.getElementById('b-drop');
+            const bank = document.getElementById('b-bank');
+
+            if (selectedB.length === 0) {
+                drop.innerHTML = `<span class="text-slate-500 text-sm">Клікай на блоки знизу у правильному порядку...</span>`;
+            } else {
+                drop.innerHTML = selectedB.map((w, i) => `
+                    <button onclick="removeB(${i})" class="px-3.5 py-2 bg-sky-600 text-white font-bold rounded-xl text-sm sm:text-base shadow btn-active">${w}</button>
+                `).join('');
+            }
+
+            bank.innerHTML = bankB.map((w, i) => `
+                <button onclick="addB(${i})" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white font-semibold rounded-xl text-sm sm:text-base btn-active">${w}</button>
+            `).join('');
+        }
+
+        function addB(i) {
+            playTone('click');
+            const w = bankB.splice(i, 1)[0];
+            speak(w.replace(/[.?]/g, ''));
+            selectedB.push(w);
+            renderB();
+        }
+
+        function removeB(i) {
+            playTone('click');
+            const w = selectedB.splice(i, 1)[0];
+            bankB.push(w);
+            renderB();
+        }
+
+        function resetB() {
+            playTone('click');
+            loadB();
+        }
+
+        function checkB() {
+            const task = buildSentencesData[bIdx % buildSentencesData.length];
+            const userStr = selectedB.join(' ');
+            const targetStr = task.words.join(' ');
+            const fb = document.getElementById('b-feedback');
+
+            fb.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'border-emerald-500', 'bg-rose-950', 'text-rose-300', 'border-rose-500');
+
+            if (userStr === targetStr) {
+                playTone('ok');
+                addScore(15);
+                speak(targetStr);
+                fb.textContent = `✅ Чудово! "${targetStr}" (+15 XP)`;
+                fb.classList.add('bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-500');
+                setTimeout(() => {
+                    bIdx++;
+                    loadB();
+                }, 2000);
+            } else {
+                playTone('err');
+                fb.textContent = '❌ Перевір порядок слів та граматику (can / want to / need to).';
+                fb.classList.add('bg-rose-950', 'text-rose-300', 'border', 'border-rose-500');
+            }
+        }
+
+        // --- Режим 2: Закінчи речення про себе ---
+        function loadStarter() {
+            const st = speakingStarters[starterIdx % speakingStarters.length];
+            document.getElementById('build-counter').textContent = `${(starterIdx % speakingStarters.length) + 1} / ${speakingStarters.length}`;
+            document.getElementById('starter-en').textContent = st.en;
+            document.getElementById('starter-ua').textContent = st.ua;
+            document.getElementById('starter-ideas').innerHTML = st.ideas.map(idea => `
+                <button onclick="speak('${st.en.replace('...', idea)}')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-xs text-sky-300 font-semibold">
+                    + ${idea} 🔊
+                </button>
+            `).join('');
+        }
+
+        function speakStarter() {
+            const st = speakingStarters[starterIdx % speakingStarters.length];
+            speak(st.en.replace('...', ''));
+        }
+
+        function nextStarter() {
+            playTone('ok');
+            addScore(10);
+            starterIdx++;
+            loadStarter();
+        }
+
+        // ==========================================
+        // СТАРТ ДОДАТКУ
+        // ==========================================
+        window.onload = function() {
+            drawSpeakingWheel();
+            renderDialogueQs();
+            loadB();
+        };
+    </script>
+</body>
+</html>
